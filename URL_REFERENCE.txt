@@ -1,0 +1,266 @@
+SURGICAL EQUIPMENT E-COMMERCE WEBSITE - URL REFERENCE GUIDE
+===========================================================
+
+CUSTOMER WEBSITE URLs
+====================
+
+PUBLIC PAGES (No Login Required)
+--------------------------------
+Homepage:
+  http://localhost/SUR/
+
+Product Catalog:
+  http://localhost/SUR/pages/products.php
+
+Complete Price Chart:
+  http://localhost/SUR/pages/price-chart.php
+
+Product Details (Example):
+  http://localhost/SUR/pages/product-detail.php?id=1
+
+AUTHENTICATION PAGES
+--------------------
+Register (Create Account):
+  http://localhost/SUR/pages/register.php
+
+Login:
+  http://localhost/SUR/pages/login.php
+
+Logout:
+  http://localhost/SUR/pages/logout.php
+
+CUSTOMER ACCOUNT PAGES (Login Required)
+-----------------------------------------
+Shopping Cart:
+  http://localhost/SUR/pages/cart.php
+
+Checkout:
+  http://localhost/SUR/pages/checkout.php
+
+My Orders:
+  http://localhost/SUR/pages/orders.php
+
+Order Details (Example):
+  http://localhost/SUR/pages/order-detail.php?id=1
+
+ADMIN PAGES (Admin Login Only)
+=============================
+
+Admin Dashboard:
+  http://localhost/SUR/admin/
+
+Product Management:
+  http://localhost/SUR/admin/admin-products.php
+  - Add new products
+  - Edit existing products
+  - Delete products
+
+Order Management:
+  http://localhost/SUR/admin/admin-orders.php
+  - View all customer orders
+  - Check order status
+
+Order Details (Admin):
+  http://localhost/SUR/admin/order-detail.php?id=1
+
+User Management:
+  http://localhost/SUR/admin/admin-users.php
+  - View all customers
+  - Customer statistics
+
+Category Management:
+  http://localhost/SUR/admin/admin-categories.php
+  - Create new categories
+  - View all categories
+
+SETUP & MAINTENANCE URLS
+========================
+
+Database Setup (Run Only Once):
+  http://localhost/SUR/setup.php
+  ⚠️ DELETE THIS FILE AFTER SETUP
+
+NAVIGATION MENU FLOW
+====================
+
+From Homepage (index.php):
+  ├── Home [/]
+  ├── Products [/pages/products.php]
+  ├── Price Chart [/pages/price-chart.php]
+  ├── Cart [/pages/cart.php]
+  ├── Login [/pages/login.php] (Or My Orders/Logout if logged in)
+  └── Register [/pages/register.php]
+
+FROM PRODUCTS PAGE:
+  ├── View Details [/pages/product-detail.php?id=X]
+  ├── Add to Cart [cart session]
+  └── Return to Home [/]
+
+FROM PRODUCT DETAIL:
+  ├── Add to Cart [updates session]
+  └── Go to Cart [/pages/cart.php]
+
+FROM CART:
+  ├── Update Quantities [POST to same page]
+  ├── Remove Items [POST to same page]
+  ├── Checkout [/pages/checkout.php] (if logged in)
+  ├── Login [/pages/login.php] (if not logged in)
+  └── Continue Shopping [/pages/products.php]
+
+FROM CHECKOUT:
+  ├── Complete Order [creates order record]
+  ├── View Orders [/pages/orders.php]
+  └── Back to Cart [/pages/cart.php]
+
+FROM ORDERS:
+  ├── View Details [/pages/order-detail.php?id=X]
+  └── Continue Shopping [/pages/products.php]
+
+ADMIN FLOW:
+  Admin Login [/pages/login.php]
+  └── Admin Dashboard [/admin/]
+      ├── Manage Products [/admin/admin-products.php]
+      │   ├── Add Product [POST form]
+      │   ├── Edit Product [?edit=X]
+      │   └── Delete Product [?delete=X]
+      ├── View Orders [/admin/admin-orders.php]
+      │   └── Order Details [/admin/order-detail.php?id=X]
+      ├── Manage Users [/admin/admin-users.php]
+      └── Manage Categories [/admin/admin-categories.php]
+
+API/FUNCTION URLs (Internal Only)
+==================================
+
+These are called via POST requests and don't have direct URLs:
+  - Add to Cart: cart.php (POST with product_id, quantity)
+  - Remove from Cart: cart.php (POST action=remove)
+  - Update Cart: cart.php (POST action=update)
+  - Complete Order: checkout.php (POST)
+  - User Registration: register.php (POST with name, email, password)
+  - User Login: login.php (POST with email, password)
+  - Add Product: admin-products.php (POST)
+  - Edit Product: admin-products.php (POST)
+  - Delete Product: admin-products.php (GET ?delete=X)
+
+QUERY PARAMETERS REFERENCE
+==========================
+
+Product Detail Page:
+  ?id=1                    Show product with ID 1
+  Example: /product-detail.php?id=3
+
+Product Edit (Admin):
+  ?edit=5                  Show edit form for product 5
+  Example: /admin-products.php?edit=5
+
+Product Delete (Admin):
+  ?delete=5                Delete product with ID 5
+  Example: /admin-products.php?delete=5 (with confirmation)
+
+Order Detail Page:
+  ?id=10                   Show order with ID 10
+  Example: /order-detail.php?id=10
+
+Admin Order Detail:
+  ?id=10                   Show order details (admin view)
+  Example: /admin/order-detail.php?id=10
+
+QUICK TEST WORKFLOW
+===================
+
+1. Visit: http://localhost/SUR/
+   (Should see homepage with featured products)
+
+2. Click "Price Chart"
+   (Should see complete product pricing table)
+
+3. Click "Products"
+   (Should see all products in grid layout)
+
+4. Click "View Details" on any product
+   (Should see product page with description)
+
+5. Add to cart and click cart link
+   (Should see shopping cart with items)
+
+6. Click "Register"
+   (Should see registration form)
+
+7. Create an account
+   (Should redirect to login)
+
+8. Login with new account
+   (Should go to homepage logged in)
+
+9. Go to cart and checkout
+   (Should see order confirmation)
+
+10. Click "My Orders"
+    (Should see your order history)
+
+11. Click order details
+    (Should see order items and total)
+
+12. Login as admin
+    (Email: admin@surgicalequipment.com, Password: admin123)
+
+13. Visit admin page
+    (Should see admin dashboard)
+
+14. Click "Manage Products"
+    (Should see all products with add/edit/delete options)
+
+SERVER REQUIREMENTS
+===================
+- PHP 7.0 or higher
+- MySQL 5.6 or higher (MariaDB compatible)
+- Apache with mod_rewrite (or .htaccess support)
+- XAMPP Local Development Stack
+
+FILE LOCATIONS
+==============
+Main Files:
+  /index.php - Homepage
+
+Customer Routes:
+  /pages/products.php - Product listing
+  /pages/product-detail.php - Product details
+  /pages/price-chart.php - Price chart
+  /pages/cart.php - Shopping cart
+  /pages/checkout.php - Checkout
+  /pages/register.php - Registration
+  /pages/login.php - Login
+  /pages/logout.php - Logout
+  /pages/orders.php - Order history
+  /pages/order-detail.php - Order details
+
+Admin Routes:
+  /admin/index.php - Admin dashboard
+  /admin/admin-products.php - Products
+  /admin/admin-orders.php - Orders
+  /admin/admin-users.php - Users
+  /admin/admin-categories.php - Categories
+  /admin/order-detail.php - Order view
+
+Utilities:
+  /includes/db_config.php - Database connection
+  /includes/functions.php - Helper functions
+  /includes/header.php - Page header
+  /includes/footer.php - Page footer
+
+Static Assets:
+  /assets/css/style.css - Main stylesheet
+  /assets/js/ - JavaScript files
+  /assets/images/ - Image assets
+
+Database Setup:
+  /setup.php - Database initialization (DELETE after use)
+
+Documentation:
+  /README.md - Full documentation
+  /QUICK_START.txt - Quick start guide
+  /PROJECT_SUMMARY.txt - Project overview
+
+---
+Last Updated: April 2024
+Version: 1.0 - Complete E-Commerce System

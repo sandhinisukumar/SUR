@@ -1,0 +1,70 @@
+# Quick Start Guide
+
+## 🚀 Getting Started in 5 Minutes
+
+### 1. Run Database Setup (1 minute)
+```
+1. Start XAMPP (Apache & MySQL)
+2. Open: http://localhost/SUR/setup.php
+3. Wait for success message
+4. Delete setup.php after completion
+```
+
+### 2. Browse the Website (2 minutes)
+```
+Homepage: http://localhost/SUR/
+- View featured products
+- Browse complete product catalog
+- Check price chart for all items
+```
+
+### 3. Test Shopping (2 minutes)
+```
+1. Click "Register" to create account
+2. Browse products and add to cart
+3. Go to cart and view items
+4. Proceed to checkout
+5. Complete order
+```
+
+### 4. Admin Dashboard (Optional)
+```
+URL: http://localhost/SUR/admin/
+Username: admin@surgicalequipment.com
+Password: admin123
+
+Features:
+- Dashboard with sales metrics
+- Add/Edit/Delete products
+- View and manage orders
+- Manage user accounts
+- Add new product categories
+```
+
+## 📦 Default Content
+
+### 4 Product Categories
+- Cone Equipment (4 items)
+- Surgical Instruments (3 items)
+- Diagnostic Equipment (3 items)
+- Protective Equipment (3 items)
+
+### Special Features
+✅ Complete price chart with all products
+✅ Shopping cart with quantity management
+✅ User accounts and order history
+✅ Admin panel for product management
+✅ Free shipping on orders over $500
+✅ Bulk discount information
+
+## 🔒 Security Notes
+- Change admin password after first login
+- Delete setup.php after installation
+- Use HTTPS in production
+- Regularly backup your database
+
+## 📞 Support
+Contact: admin@surgicalequipment.com
+
+---
+Ready to use! Start shopping now! 🏥

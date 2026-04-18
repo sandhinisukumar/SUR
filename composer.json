@@ -1,0 +1,15 @@
+{
+    "name": "sur/surgical-equipment",
+    "description": "Surgical Equipment Rental System",
+    "type": "project",
+    "authors": [
+        {
+            "name": "Admin",
+            "email": "admin@surgicalequipment.com"
+        }
+    ],
+    "require": {
+        "mpdf/mpdf": "^8.3",
+        "razorpay/razorpay": "2.0.*"
+    }
+}

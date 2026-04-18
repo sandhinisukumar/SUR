@@ -1,0 +1,9 @@
+vendor/
+uploads/
+*.log
+.env
+includes/db_config.php
+database/*.sql
+admin/
+assets/images/
+tmp/
